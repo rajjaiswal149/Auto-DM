@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user account information and global settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "plan": { "type": "string", "enum": ["free", "pro", "enterprise"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "InstagramAccount": {
+      "title": "Instagram Account",
+      "description": "Stores connected Instagram business account details and tokens.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner's Firebase UID" },
+        "instagramId": { "type": "string" },
+        "username": { "type": "string" },
+        "accessToken": { "type": "string" },
+        "tokenExpiresAt": { "type": "string", "format": "date-time" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["userId", "instagramId", "username", "accessToken"]
+    },
+    "AutomationTemplate": {
+      "title": "Automation Template",
+      "description": "Defines auto-reply rules and welcome messages.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["welcome", "keyword", "ai"] },
+        "keyword": { "type": "string", "description": "Only for keyword type" },
+        "message": { "type": "string" },
+        "isEnabled": { "type": "boolean" },
+        "delay": { "type": "number", "description": "Delay in seconds" }
+      },
+      "required": ["userId", "type", "message"]
+    },
+    "AutomationLog": {
+      "title": "Automation Log",
+      "description": "Records of automated actions taken by the system.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "instagramId": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "recipientUsername": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["welcome", "keyword", "ai"] },
+        "status": { "type": "string", "enum": ["success", "failed"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents"
+    },
+    "/accounts/{accountId}": {
+      "schema": "InstagramAccount",
+      "description": "Connected Instagram accounts"
+    },
+    "/templates/{templateId}": {
+      "schema": "AutomationTemplate",
+      "description": "Automation templates"
+    },
+    "/logs/{logId}": {
+      "schema": "AutomationLog",
+      "description": "Automation activity logs"
+    }
+  }
+}
